@@ -193,7 +193,8 @@
     requestAnimationFrame(loop);
   }
   video.addEventListener("seeked", drawOverlay);
-  video.addEventListener("loadeddata", () => seek(data.swingList[selected].phases.contact));
+  const start = () => seek(data.swingList[selected].phases.contact);
+  if (video.readyState >= 2) start(); else video.addEventListener("loadeddata", start, { once: true });
   window.addEventListener("resize", drawOverlay);
   drawOverlay();
 })();
