@@ -73,3 +73,36 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 30px
   .frame { max-height: 64vh; }
   .clock { margin-left: 0; }
 }
+
+/* Tabs and rally replay */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 18px; }
+.tabs button[aria-selected="true"] { background: var(--lime); color: #0a0c10; border-color: var(--lime); }
+.sub { color: var(--muted); max-width: 760px; margin: 0 0 16px; }
+.rviews { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 10px; align-items: stretch; }
+.rview { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.rview canvas { width: 100%; display: block; border-radius: 10px; background: #0d1116; }
+.rview.cam canvas { aspect-ratio: 16 / 9; }
+.rview.top canvas { flex: 1; min-height: 240px; }
+.rview figcaption { font-size: 12px; color: var(--muted); }
+.rflash { min-height: 26px; margin-top: 8px; font-weight: 700; }
+.k.near { background: var(--lime); width: 10px; height: 10px; border-radius: 50%; }
+.k.far { background: var(--blue); width: 10px; height: 10px; border-radius: 50%; }
+.k.bounce { background: var(--amber); width: 10px; height: 10px; transform: rotate(45deg); border-radius: 1px; }
+.k.miss { border: 2px solid var(--pink); width: 10px; height: 10px; border-radius: 50%; background: transparent; }
+.counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.counts .big { font-size: 34px; display: block; }
+.counts .lbl { color: var(--muted); font-size: 12px; }
+.events { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: 13px; max-height: 420px; overflow: auto; }
+.events li { min-height: 44px; padding: 7px 10px; border-radius: 8px; background: #0d1116; border: 1px solid transparent; cursor: pointer; }
+.events li.now { border-color: var(--lime); }
+.events li .row { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
+.events li .note { color: var(--muted); }
+.v { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+.v.right { background: rgba(212,255,58,.15); color: var(--lime); }
+.v.wrong, .v.extra, .v.missed { background: rgba(255,93,143,.15); color: var(--pink); }
+.v.side { background: rgba(255,194,74,.15); color: var(--amber); }
+@media (max-width: 860px) {
+  .rviews { grid-template-columns: minmax(0, 1fr) 110px; }
+  .rview.top canvas { min-height: 0; }
+  .events { max-height: none; }
+}

@@ -4,8 +4,11 @@
 
 This repository is a showcase. The app itself is private, so there is no app code, models or training data here.
 
-**▶ Live demo:** [r4z0rz.github.io/tennis-pro-demo](https://r4z0rz.github.io/tennis-pro-demo/) replays the app's exported results over a 20-second practice clip, frame by frame.
-**🎬 Walkthrough:** [90 seconds of the real app analysing that clip](https://r4z0rz.github.io/tennis-pro-demo/media/walkthrough.mp4).
+**▶ Live demo:** [r4z0rz.github.io/tennis-pro-demo](https://r4z0rz.github.io/tennis-pro-demo/) has two replays of the app's exported results, played frame by frame:
+- **Swing:** body, racket and swing phases drawn over a 20-second practice clip.
+- **[Rally](https://r4z0rz.github.io/tennis-pro-demo/#rally):** the ball track, both players, every hit and bounce, and the rally count, for a 17-second back-of-court rally with no sound. Each event is marked right or wrong after a check by eye.
+
+**🎬 Walkthrough:** [90 seconds of the real app analysing the practice clip](https://r4z0rz.github.io/tennis-pro-demo/media/walkthrough.mp4).
 
 [![The result screen after analysis, then the swing replayed in video and 3D](media/result.gif)](https://r4z0rz.github.io/tennis-pro-demo/media/walkthrough.mp4)
 
@@ -68,6 +71,8 @@ Every figure below is measured on clips the model wasn't tuned on. Anything the 
 | Back-of-court videos, near player (10 videos, never trained on) | 32 of 36 | – |
 
 **Bounces:** 92% found and 84% correct on the broadcast clips with sound, and 88% found and 92% correct without sound.
+
+**The rally in the demo**, checked event by event against the video: 1 rally, as in the video. Of the 11 real hits, 7 were found on the right player, 1 was put on the wrong player and 3 were missed, including the serve. There were 3 picks that weren't hits. All 10 bounces it marked are real bounces, and it missed 1. The video is from the public tenis-backview Kaggle set. It isn't shown because it belongs to its filmers.
 
 **Not validated yet:**
 - **Amateur footage:** this is the target, and the main open problem. Hit detection there is at 44% found, the far player's hits are hard to separate from bounces, and only 16 of 25 rally gaps on the back-of-court videos hold exactly one far-player hit.

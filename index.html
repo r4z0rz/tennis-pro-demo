@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tennis Pro Analytics: swing replay demo</title>
+<title>Tennis Pro Analytics: swing and rally replay demo</title>
 <meta name="description" content="A replay of precomputed swing analysis from Tennis Pro Analytics: pose, racket and swing phases drawn over a 20-second practice clip.">
 <link rel="stylesheet" href="demo/demo.css">
 </head>
@@ -15,11 +15,17 @@
 
 <main>
   <section class="intro">
-    <p class="kicker">Swing replay · precomputed results</p>
-    <h1>What the app sees in a 20-second practice clip</h1>
-    <p class="lede">The app tracked the player's body and racket in every frame, found three forehands and timed each phase of the swing. This page replays those exported numbers over the video. It runs no analysis itself.</p>
+    <p class="kicker">Precomputed results · replayed, not re-analysed</p>
+    <h1>What the app sees in a swing and in a rally</h1>
+    <p class="lede">Each replay draws numbers exported from the app over time. This page runs no analysis itself. Pick a replay:</p>
+    <div class="tabs" role="tablist" aria-label="Replay">
+      <button type="button" role="tab" id="tab-swing" aria-controls="panel-swing" aria-selected="true">Swing: 3 forehands</button>
+      <button type="button" role="tab" id="tab-rally" aria-controls="panel-rally" aria-selected="false">Rally: hits and bounces</button>
+    </div>
   </section>
 
+  <div id="panel-swing" role="tabpanel" aria-labelledby="tab-swing">
+  <p class="sub">A 20-second practice clip. The app tracked the player's body and racket in every frame, found three forehands and timed each phase of the swing.</p>
   <section class="stage">
     <div class="player">
       <div class="frame" id="frame">
@@ -76,9 +82,61 @@
     <p>The clip went through the app's analysis server: a pose model for the body, a racket model for the frame, handle and tip, and a ball model, which found no ball because these are practice swings without one. The app then found the swings, split each into turn, drop, contact, extend and finish, and scored them against ranges for good forehands. Everything on this page comes from that export, a JSON file you can open: <a href="demo/practice.result.json">practice.result.json</a>.</p>
     <p>The app grades only what it can measure. On this front-on clip it grades contact and leaves the other phases ungraded, and it warns that contact depth is hard to judge from the front.</p>
   </section>
+  </div>
+
+  <div id="panel-rally" role="tabpanel" aria-labelledby="tab-rally" hidden>
+  <p class="sub">A 17-second back-of-court rally with no sound. The app tracked the ball, found both players and fitted the court, then picked hits and bounces from the ball's path alone. Every event below was checked by eye against the video, and the verdicts are shown beside the app's output.</p>
+  <section class="stage">
+    <div class="player">
+      <div class="rviews">
+        <figure class="rview cam"><canvas id="rcam" aria-label="Camera view: court lines, ball path and players as the app placed them"></canvas><figcaption>Camera view, drawn from the app's data</figcaption></figure>
+        <figure class="rview top"><canvas id="rtop" aria-label="Court from above: player positions and bounce marks"></canvas><figcaption>Court from above</figcaption></figure>
+      </div>
+      <div class="rflash" id="rflash" aria-live="polite"></div>
+      <div class="controls">
+        <button id="rplay" class="primary" type="button">Play</button>
+        <button id="rback" type="button" aria-label="Previous frame">◀ Frame</button>
+        <button id="rfwd" type="button" aria-label="Next frame">Frame ▶</button>
+        <div class="speed" role="group" aria-label="Rally playback speed">
+          <button type="button" data-rrate="0.25">¼×</button>
+          <button type="button" data-rrate="0.5" class="on">½×</button>
+          <button type="button" data-rrate="1">1×</button>
+        </div>
+        <span class="clock" id="rclock">0.00 s</span>
+      </div>
+      <div class="timeline">
+        <canvas id="rtimeline" role="slider" tabindex="0" aria-label="Rally position" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0"></canvas>
+        <div class="legend">
+          <span><i class="k near"></i>Near-player hit</span>
+          <span><i class="k far"></i>Far-player hit</span>
+          <span><i class="k bounce"></i>Bounce</span>
+          <span><i class="k miss"></i>Missed by the app</span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <div class="counts">
+        <div><span class="big" id="rcRally">1</span><span class="lbl">rally</span></div>
+        <div><span class="big" id="rcHits">0</span><span class="lbl">hits so far</span></div>
+        <div><span class="big" id="rcBounces">0</span><span class="lbl">bounces so far</span></div>
+      </div>
+      <h2>Checked by eye</h2>
+      <dl class="stats" id="rcheck"></dl>
+      <h2>Events</h2>
+      <ol class="events" id="revents"></ol>
+    </aside>
+  </section>
+  <section class="note">
+    <h2>About this rally</h2>
+    <p id="rsource"></p>
+    <p>The video isn't shown because it belongs to its filmers, and it carries their branding and the players' names. The camera view is drawn only from the app's numbers: the court it fitted, the ball positions it tracked, and the players' feet. In/out calls are shown as the app made them, but line-call accuracy isn't validated yet. Data: <a href="demo/rally.result.json">rally.result.json</a>.</p>
+  </section>
+  </div>
 </main>
 
 <footer>Demo page written for this repository. The app itself is private.</footer>
 <script src="demo/demo.js"></script>
+<script src="demo/rally.js"></script>
 </body>
 </html>

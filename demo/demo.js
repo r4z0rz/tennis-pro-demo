@@ -170,9 +170,9 @@
   const step = (d) => seek(frameAt(video.currentTime) / fps + d / fps);
   $("back").addEventListener("click", () => step(-1));
   $("fwd").addEventListener("click", () => step(1));
-  document.querySelectorAll(".speed button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-rate]").forEach((b) => b.addEventListener("click", () => {
     video.playbackRate = Number(b.dataset.rate);
-    document.querySelectorAll(".speed button").forEach((o) => o.classList.toggle("on", o === b));
+    document.querySelectorAll("[data-rate]").forEach((o) => o.classList.toggle("on", o === b));
   }));
   ["showBody", "showRacket", "showTrail"].forEach((id) => $(id).addEventListener("change", drawOverlay));
   const scrub = (e) => { const b = tl.getBoundingClientRect(); seek(((e.clientX - b.left) / b.width) * duration); };
