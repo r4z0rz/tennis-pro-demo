@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tennis Pro Analytics: swing replay demo</title>
+<meta name="description" content="A replay of precomputed swing analysis from Tennis Pro Analytics: pose, racket and swing phases drawn over a 20-second practice clip.">
+<link rel="stylesheet" href="demo/demo.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"></span><span>Tennis Pro Analytics</span></div>
+  <a class="gh" href="https://github.com/r4z0rz/tennis-pro-demo">About this demo</a>
+</header>
+
+<main>
+  <section class="intro">
+    <p class="kicker">Swing replay · precomputed results</p>
+    <h1>What the app sees in a 20-second practice clip</h1>
+    <p class="lede">The app tracked the player's body and racket in every frame, found three forehands and timed each phase of the swing. This page replays those exported numbers over the video. It runs no analysis itself.</p>
+  </section>
+
+  <section class="stage">
+    <div class="player">
+      <div class="frame" id="frame">
+        <video id="video" src="demo/practice.mp4" playsinline muted preload="auto"></video>
+        <canvas id="overlay" aria-hidden="true"></canvas>
+        <span class="badge">Precomputed</span>
+        <span class="phase" id="phase" aria-live="polite"></span>
+      </div>
+      <div class="controls">
+        <button id="play" class="primary" type="button">Play</button>
+        <button id="back" type="button" aria-label="Previous frame">◀ Frame</button>
+        <button id="fwd" type="button" aria-label="Next frame">Frame ▶</button>
+        <div class="speed" role="group" aria-label="Playback speed">
+          <button type="button" data-rate="0.25">¼×</button>
+          <button type="button" data-rate="0.5">½×</button>
+          <button type="button" data-rate="1" class="on">1×</button>
+        </div>
+        <span class="clock" id="clock">0.00 s</span>
+      </div>
+      <div class="timeline">
+        <canvas id="timeline" role="slider" tabindex="0" aria-label="Clip position" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"></canvas>
+        <div class="legend">
+          <span><i class="k swing"></i>Swing</span>
+          <span><i class="k contact"></i>Contact</span>
+          <span><i class="k speed"></i>Racket-head speed in the picture</span>
+        </div>
+      </div>
+      <div class="jumps" id="jumps"></div>
+      <div class="toggles">
+        <label><input type="checkbox" id="showBody" checked> Body</label>
+        <label><input type="checkbox" id="showRacket" checked> Racket</label>
+        <label><input type="checkbox" id="showTrail" checked> Racket path</label>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <div class="score">
+        <div><span class="big" id="score">–</span><span class="of">/10</span></div>
+        <div class="what"><strong id="stroke">–</strong><span id="swings">–</span></div>
+      </div>
+      <h2>Measured on the best swing</h2>
+      <dl class="stats" id="stats"></dl>
+      <h2>Phases of the selected swing</h2>
+      <ol class="phases" id="phases"></ol>
+      <h2>Tracking quality</h2>
+      <dl class="stats" id="quality"></dl>
+      <h2>Not measured here</h2>
+      <p class="muted" id="missing"></p>
+    </aside>
+  </section>
+
+  <section class="note">
+    <h2>How these numbers were made</h2>
+    <p>The clip went through the app's analysis server: a pose model for the body, a racket model for the frame, handle and tip, and a ball model, which found no ball because these are practice swings without one. The app then found the swings, split each into turn, drop, contact, extend and finish, and scored them against ranges for good forehands. Everything on this page comes from that export, a JSON file you can open: <a href="demo/practice.result.json">practice.result.json</a>.</p>
+    <p>The app grades only what it can measure. On this front-on clip it grades contact and leaves the other phases ungraded, and it warns that contact depth is hard to judge from the front.</p>
+  </section>
+</main>
+
+<footer>Demo page written for this repository. The app itself is private.</footer>
+<script src="demo/demo.js"></script>
+</body>
+</html>
