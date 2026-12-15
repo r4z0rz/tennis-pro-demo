@@ -80,4 +80,4 @@ Working prototype, in active development and used privately. The swing analysis 
 
 ---
 
-The practice clip is used with permission. Screenshots, video and results here are © the author, shared for viewing only and not licensed for reuse. The demo page in this repository (`index.html`, `demo/`) was written for this showcase and shares no code with the app.
+Screenshots, video and results here are shared for viewing only and are not licensed for reuse. The demo page in this repository (`index.html`, `demo/`) was written for this showcase and shares no code with the app.
